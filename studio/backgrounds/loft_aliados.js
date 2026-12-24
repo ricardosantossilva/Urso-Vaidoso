@@ -1,0 +1,33 @@
+// New backgrounds (2026-12-24 19:00, O Urso responde #28 Parte 2):
+// loftSVG: startup loft office Christmas party with brick walls, big factory windows, a neon 'BOAS FESTAS' sign, a ping-pong table, a gift pile with a red 'PRÉMIO' envelope, a mirror-free string of swinging paper stars and a laptop with a payslip 'RECIBO' blinking 'RETENÇÃO IRS'
+// aliadosSVG: Porto Avenida dos Aliados-style avenue at night with the town hall clock tower, a giant lit Christmas tree with blinking bulbs, granite facades with windows lighting up, a moving clock hand, a moon, stars and gently falling sparkle
+const W2 = (inner) => `<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+function loftSVG(t = 0) {
+  let bricks = ''; for (let r = 0; r < 34; r++) for (let c = 0; c < 10; c++) bricks += `<rect x="${c * 120 - (r % 2) * 60}" y="${r * 36}" width="114" height="30" fill="${(r * 7 + c * 3) % 5 ? '#9C4A33' : '#8A3F2B'}"/>`;
+  const neonOn = 0.75 + 0.25 * Math.sin(t * 9) * (Math.sin(t * 2.1) > -0.8 ? 1 : 0);
+  let stars = ''; for (let i = 0; i < 7; i++) { const x = 90 + i * 150, sw = Math.sin(t * 2 + i) * 8; stars += `<line x1="${x}" y1="380" x2="${x + sw}" y2="${450 + (i % 2) * 40}" stroke="#333" stroke-width="3"/><text x="${x + sw}" y="${490 + (i % 2) * 40}" font-size="56" text-anchor="middle" transform="rotate(${sw} ${x + sw} ${470 + (i % 2) * 40})">⭐</text>`; }
+  const blink = Math.floor(t * 2) % 2;
+  return W2(`<rect width="1080" height="1920" fill="#7E3B29"/>${bricks}
+   <g opacity=".95"><rect x="60" y="560" width="400" height="460" fill="#1A2A44"/><path d="M60 560 h400 v460 h-400z M193 560 v460 M326 560 v460 M60 713 h400 M60 866 h400" stroke="#222" stroke-width="12" fill="none"/>
+   ${[0,1,2,3,4].map(i=>`<circle cx="${100+i*80}" cy="${620+((t*20+i*37)%380)}" r="4" fill="#fff" opacity=".7"/>`).join('')}</g>
+   <g transform="translate(560 600)"><rect width="460" height="150" rx="20" fill="#14101E"/><text x="230" y="102" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="74" fill="#FF4FA3" opacity="${neonOn}" style="filter:drop-shadow(0 0 12px #FF4FA3)">BOAS FESTAS</text></g>
+   <rect x="0" y="380" width="1080" height="6" fill="#2a2a2a"/>${stars}
+   <g transform="translate(600 800)"><rect width="360" height="220" rx="14" fill="#2B2F38"/><rect x="14" y="14" width="332" height="180" fill="#F6F7FA"/><text x="180" y="56" text-anchor="middle" font-family="Inter" font-weight="900" font-size="32" fill="#0B2343">RECIBO</text><rect x="40" y="76" width="200" height="12" fill="#B8C2D0"/><rect x="40" y="104" width="160" height="12" fill="#B8C2D0"/><text x="40" y="160" font-family="Inter" font-weight="800" font-size="26" fill="#C8202C" opacity="${blink ? 1 : .35}">RETENÇÃO IRS</text><rect x="-40" y="220" width="440" height="20" rx="6" fill="#555"/></g>
+   <rect y="1150" width="1080" height="770" fill="#B88A5A"/>${Array.from({length:9},(_,i)=>`<rect x="${i*120}" y="1150" width="4" height="770" fill="#9C734A"/>`).join('')}
+   <g transform="translate(80 1180)"><rect width="300" height="120" fill="#1F7A4D"/><rect x="146" width="8" height="120" fill="#fff"/><rect x="0" y="-30" width="300" height="30" fill="#fff" opacity=".6"/><circle cx="${150 + Math.sin(t * 5) * 110}" cy="${30 - Math.abs(Math.sin(t * 5)) * 60}" r="12" fill="#FFF"/></g>
+   <g transform="translate(830 1100)"><rect x="-90" y="40" width="120" height="100" fill="#3FB37F"/><rect x="-36" y="40" width="14" height="100" fill="#FFD45C"/><rect x="20" y="60" width="110" height="80" fill="#5DA7FF"/><rect x="-60" y="${-10 + Math.sin(t * 3) * 4}" width="150" height="56" rx="6" fill="#C8202C"/><text x="15" y="${26 + Math.sin(t * 3) * 4}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="28" fill="#fff">PRÉMIO</text></g>`);
+}
+function aliadosSVG(t = 0) {
+  let st = ''; for (let i = 0; i < 40; i++) st += `<circle cx="${(i * 137) % 1080}" cy="${(i * 71) % 520}" r="${1.5 + i % 3}" fill="#fff" opacity="${0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))}"/>`;
+  const fac = (x, w, h, ph) => { let win = ''; for (let r = 0; r < Math.floor(h / 90); r++) for (let c = 0; c < Math.floor(w / 70); c++) { const on = (Math.floor(t * 0.8 + r * 3 + c * 5 + ph) % 4) !== 0; win += `<rect x="${x + 20 + c * 70}" y="${1150 - h + 30 + r * 90}" width="34" height="54" fill="${on ? '#FFD98A' : '#3A4258'}"/>`; } return `<rect x="${x}" y="${1150 - h}" width="${w}" height="${h}" fill="#C9C1B0"/><rect x="${x - 6}" y="${1150 - h - 20}" width="${w + 12}" height="24" fill="#A9A08E"/>${win}`; };
+  const ang = (t * 6) % 360;
+  let bulbs = ''; for (let i = 0; i < 22; i++) { const row = Math.floor(Math.sqrt(i * 2)); const y = 760 + row * 70, span = 40 + row * 36; const x = 540 + ((i * 53) % (2 * span)) - span; bulbs += `<circle cx="${x}" cy="${y}" r="10" fill="${['#FFD45C','#E2365B','#5DA7FF','#fff'][i % 4]}" opacity="${(Math.floor(t * 3) + i) % 3 ? 1 : .3}"/>`; }
+  let spark = ''; for (let i = 0; i < 18; i++) spark += `<circle cx="${(i * 61 + Math.sin(t + i) * 20) % 1080}" cy="${(t * 50 + i * 101) % 1150}" r="3" fill="#FFF3B0" opacity=".7"/>`;
+  return W2(`<defs><linearGradient id="skA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1630"/><stop offset="1" stop-color="#2A3A66"/></linearGradient></defs>
+   <rect width="1080" height="1920" fill="url(#skA)"/>${st}<circle cx="900" cy="140" r="50" fill="#FFF6D8"/><circle cx="920" cy="128" r="46" fill="#14204A"/>
+   ${fac(0, 300, 560, 1)}${fac(780, 300, 560, 7)}
+   <g transform="translate(540 0)"><rect x="-150" y="620" width="300" height="530" fill="#D8D0BE"/><rect x="-60" y="420" width="120" height="220" fill="#D8D0BE"/><path d="M-60 420 L0 330 L60 420Z" fill="#7C8A8E"/><circle cy="510" r="44" fill="#F8F3E6" stroke="#6B5F4A" stroke-width="6"/><line y1="510" x2="${Math.sin(ang * Math.PI / 180) * 32}" y2="${510 - Math.cos(ang * Math.PI / 180) * 32}" stroke="#222" stroke-width="5"/><line y1="510" x2="0" y2="486" stroke="#222" stroke-width="7"/></g>
+   <path d="M540 700 L400 1120 L680 1120Z" fill="#1F6B3E"/><path d="M540 700 L440 960 L640 960Z" fill="#257A47"/>${bulbs}<text x="540" y="${712 + Math.sin(t * 2) * 4}" font-size="70" text-anchor="middle">⭐</text><rect x="520" y="1120" width="40" height="40" fill="#6B4A32"/>
+   ${spark}<rect y="1150" width="1080" height="770" fill="#5A5F6B"/>${Array.from({length:14},(_,i)=>`<rect x="${i*80}" y="1150" width="76" height="770" fill="${i%2?'#636874':'#585D69'}"/>`).join('')}
+   ${[120, 960].map(x => `<rect x="${x - 6}" y="900" width="12" height="260" fill="#222"/><circle cx="${x}" cy="895" r="${22 + Math.sin(t * 4 + x) * 2}" fill="#FFE29A"/><circle cx="${x}" cy="895" r="60" fill="#FFE29A" opacity=".15"/>`).join('')}`);
+}
